@@ -20,6 +20,8 @@ tags:
     description: Report management
   - name: billing
     description: Billing and subscription management
+  - name: admin
+    description: Super admin operations
 paths:
   /healthz:
     get:
@@ -292,6 +294,233 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Subscription"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Admin auth token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminAuthToken"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Get platform statistics
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
+  /admin/revenue:
+    get:
+      operationId: getAdminRevenue
+      tags: [admin]
+      summary: Get revenue trend data
+      parameters:
+        - name: months
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 12
+      responses:
+        "200":
+          description: Monthly revenue data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RevenueDataPoint"
+
+  /admin/activity:
+    get:
+      operationId: getAdminActivity
+      tags: [admin]
+      summary: Get recent platform activity
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Activity log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityLogEntry"
+
+  /admin/users:
+    get:
+      operationId: getAdminUsers
+      tags: [admin]
+      summary: List all users
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [active, suspended, pending]
+        - name: plan_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Paginated user list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaginatedAdminUsers"
+    post:
+      operationId: createAdminUser
+      tags: [admin]
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminUserCreateRequest"
+      responses:
+        "201":
+          description: Created user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUser"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /admin/users/{userId}:
+    get:
+      operationId: getAdminUser
+      tags: [admin]
+      summary: Get user by ID
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUser"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateAdminUser
+      tags: [admin]
+      summary: Update user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminUserUpdateRequest"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUser"
+    delete:
+      operationId: deleteAdminUser
+      tags: [admin]
+      summary: Delete/deactivate user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: User deleted
+
+  /admin/users/{userId}/billing:
+    get:
+      operationId: getAdminUserBilling
+      tags: [admin]
+      summary: Get user billing details and invoice history
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User billing details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserBillingDetail"
 
 components:
   securitySchemes:
@@ -702,3 +931,306 @@ components:
         - amount
         - sensors_used
         - sensors_limit
+
+    AdminUser:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        farm_name:
+          type: string
+        avatar_initials:
+          type: string
+        status:
+          type: string
+          enum: [active, suspended, pending]
+        plan_id:
+          type: string
+        plan_name:
+          type: string
+        sensors_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        last_login:
+          type: string
+          format: date-time
+        monthly_revenue:
+          type: number
+        billing_cycle:
+          type: string
+          enum: [monthly, yearly]
+        next_billing_date:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - role
+        - farm_name
+        - avatar_initials
+        - status
+        - plan_id
+        - plan_name
+        - sensors_count
+        - created_at
+        - last_login
+        - monthly_revenue
+        - billing_cycle
+        - next_billing_date
+
+    AdminUserCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        farm_name:
+          type: string
+        role:
+          type: string
+        plan_id:
+          type: string
+        billing_cycle:
+          type: string
+          enum: [monthly, yearly]
+        password:
+          type: string
+      required:
+        - name
+        - email
+        - farm_name
+        - role
+        - plan_id
+        - billing_cycle
+        - password
+
+    AdminUserUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        farm_name:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+          enum: [active, suspended, pending]
+        plan_id:
+          type: string
+        billing_cycle:
+          type: string
+          enum: [monthly, yearly]
+
+    UserInvoice:
+      type: object
+      properties:
+        id:
+          type: string
+        amount:
+          type: number
+        status:
+          type: string
+          enum: [paid, pending, failed, refunded]
+        billing_date:
+          type: string
+          format: date-time
+        plan_name:
+          type: string
+        billing_cycle:
+          type: string
+      required:
+        - id
+        - amount
+        - status
+        - billing_date
+        - plan_name
+        - billing_cycle
+
+    UserBillingDetail:
+      type: object
+      properties:
+        user_id:
+          type: string
+        plan_id:
+          type: string
+        plan_name:
+          type: string
+        status:
+          type: string
+        billing_cycle:
+          type: string
+        monthly_amount:
+          type: number
+        next_billing_date:
+          type: string
+          format: date-time
+        total_paid:
+          type: number
+        invoices:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserInvoice"
+      required:
+        - user_id
+        - plan_id
+        - plan_name
+        - status
+        - billing_cycle
+        - monthly_amount
+        - next_billing_date
+        - total_paid
+        - invoices
+
+    PlatformStats:
+      type: object
+      properties:
+        total_users:
+          type: integer
+        active_users:
+          type: integer
+        suspended_users:
+          type: integer
+        total_sensors:
+          type: integer
+        monthly_recurring_revenue:
+          type: number
+        annual_recurring_revenue:
+          type: number
+        revenue_growth_pct:
+          type: number
+        avg_sensors_per_user:
+          type: number
+        churn_rate:
+          type: number
+        plan_breakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlanBreakdown"
+      required:
+        - total_users
+        - active_users
+        - suspended_users
+        - total_sensors
+        - monthly_recurring_revenue
+        - annual_recurring_revenue
+        - revenue_growth_pct
+        - avg_sensors_per_user
+        - churn_rate
+        - plan_breakdown
+
+    PlanBreakdown:
+      type: object
+      properties:
+        plan_id:
+          type: string
+        plan_name:
+          type: string
+        user_count:
+          type: integer
+        revenue:
+          type: number
+      required:
+        - plan_id
+        - plan_name
+        - user_count
+        - revenue
+
+    RevenueDataPoint:
+      type: object
+      properties:
+        month:
+          type: string
+        revenue:
+          type: number
+        new_users:
+          type: integer
+        churned_users:
+          type: integer
+      required:
+        - month
+        - revenue
+        - new_users
+        - churned_users
+
+    ActivityLogEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [user_created, user_suspended, plan_changed, login, sensor_added, payment_failed, payment_success]
+        message:
+          type: string
+        user_id:
+          type: string
+        user_name:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+      required:
+        - id
+        - type
+        - message
+        - user_id
+        - user_name
+        - timestamp
+
+    PaginatedAdminUsers:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminUser"
+        total:
+          type: integer
+        page:
+          type: integer
+        size:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - size
+
+    AdminAuthToken:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+        admin:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            email:
+              type: string
+          required:
+            - id
+            - name
+            - email
+      required:
+        - access_token
+        - token_type
+        - admin

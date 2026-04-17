@@ -268,3 +268,235 @@ export const GetCurrentSubscriptionResponse = zod.object({
   sensors_used: zod.number(),
   sensors_limit: zod.number(),
 });
+
+/**
+ * @summary Admin login
+ */
+export const AdminLoginBody = zod.object({
+  email: zod.string().email(),
+  password: zod.string(),
+});
+
+export const AdminLoginResponse = zod.object({
+  access_token: zod.string(),
+  token_type: zod.string(),
+  admin: zod.object({
+    id: zod.string(),
+    name: zod.string(),
+    email: zod.string(),
+  }),
+});
+
+/**
+ * @summary Get platform statistics
+ */
+export const GetAdminStatsResponse = zod.object({
+  total_users: zod.number(),
+  active_users: zod.number(),
+  suspended_users: zod.number(),
+  total_sensors: zod.number(),
+  monthly_recurring_revenue: zod.number(),
+  annual_recurring_revenue: zod.number(),
+  revenue_growth_pct: zod.number(),
+  avg_sensors_per_user: zod.number(),
+  churn_rate: zod.number(),
+  plan_breakdown: zod.array(
+    zod.object({
+      plan_id: zod.string(),
+      plan_name: zod.string(),
+      user_count: zod.number(),
+      revenue: zod.number(),
+    }),
+  ),
+});
+
+/**
+ * @summary Get revenue trend data
+ */
+export const getAdminRevenueQueryMonthsDefault = 12;
+
+export const GetAdminRevenueQueryParams = zod.object({
+  months: zod.coerce.number().default(getAdminRevenueQueryMonthsDefault),
+});
+
+export const GetAdminRevenueResponseItem = zod.object({
+  month: zod.string(),
+  revenue: zod.number(),
+  new_users: zod.number(),
+  churned_users: zod.number(),
+});
+export const GetAdminRevenueResponse = zod.array(GetAdminRevenueResponseItem);
+
+/**
+ * @summary Get recent platform activity
+ */
+export const getAdminActivityQueryLimitDefault = 20;
+
+export const GetAdminActivityQueryParams = zod.object({
+  limit: zod.coerce.number().default(getAdminActivityQueryLimitDefault),
+});
+
+export const GetAdminActivityResponseItem = zod.object({
+  id: zod.string(),
+  type: zod.enum([
+    "user_created",
+    "user_suspended",
+    "plan_changed",
+    "login",
+    "sensor_added",
+    "payment_failed",
+    "payment_success",
+  ]),
+  message: zod.string(),
+  user_id: zod.string(),
+  user_name: zod.string(),
+  timestamp: zod.coerce.date(),
+  metadata: zod.object({}).passthrough().optional(),
+});
+export const GetAdminActivityResponse = zod.array(GetAdminActivityResponseItem);
+
+/**
+ * @summary List all users
+ */
+export const getAdminUsersQueryPageDefault = 1;
+export const getAdminUsersQuerySizeDefault = 20;
+
+export const GetAdminUsersQueryParams = zod.object({
+  search: zod.coerce.string().optional(),
+  status: zod.enum(["active", "suspended", "pending"]).optional(),
+  plan_id: zod.coerce.string().optional(),
+  page: zod.coerce.number().default(getAdminUsersQueryPageDefault),
+  size: zod.coerce.number().default(getAdminUsersQuerySizeDefault),
+});
+
+export const GetAdminUsersResponse = zod.object({
+  items: zod.array(
+    zod.object({
+      id: zod.string(),
+      name: zod.string(),
+      email: zod.string(),
+      role: zod.string(),
+      farm_name: zod.string(),
+      avatar_initials: zod.string(),
+      status: zod.enum(["active", "suspended", "pending"]),
+      plan_id: zod.string(),
+      plan_name: zod.string(),
+      sensors_count: zod.number(),
+      created_at: zod.coerce.date(),
+      last_login: zod.coerce.date(),
+      monthly_revenue: zod.number(),
+      billing_cycle: zod.enum(["monthly", "yearly"]),
+      next_billing_date: zod.coerce.date(),
+    }),
+  ),
+  total: zod.number(),
+  page: zod.number(),
+  size: zod.number(),
+});
+
+/**
+ * @summary Create a new user
+ */
+export const CreateAdminUserBody = zod.object({
+  name: zod.string(),
+  email: zod.string().email(),
+  farm_name: zod.string(),
+  role: zod.string(),
+  plan_id: zod.string(),
+  billing_cycle: zod.enum(["monthly", "yearly"]),
+  password: zod.string(),
+});
+
+/**
+ * @summary Get user by ID
+ */
+export const GetAdminUserParams = zod.object({
+  userId: zod.coerce.string(),
+});
+
+export const GetAdminUserResponse = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.string(),
+  farm_name: zod.string(),
+  avatar_initials: zod.string(),
+  status: zod.enum(["active", "suspended", "pending"]),
+  plan_id: zod.string(),
+  plan_name: zod.string(),
+  sensors_count: zod.number(),
+  created_at: zod.coerce.date(),
+  last_login: zod.coerce.date(),
+  monthly_revenue: zod.number(),
+  billing_cycle: zod.enum(["monthly", "yearly"]),
+  next_billing_date: zod.coerce.date(),
+});
+
+/**
+ * @summary Update user
+ */
+export const UpdateAdminUserParams = zod.object({
+  userId: zod.coerce.string(),
+});
+
+export const UpdateAdminUserBody = zod.object({
+  name: zod.string().optional(),
+  farm_name: zod.string().optional(),
+  role: zod.string().optional(),
+  status: zod.enum(["active", "suspended", "pending"]).optional(),
+  plan_id: zod.string().optional(),
+  billing_cycle: zod.enum(["monthly", "yearly"]).optional(),
+});
+
+export const UpdateAdminUserResponse = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.string(),
+  farm_name: zod.string(),
+  avatar_initials: zod.string(),
+  status: zod.enum(["active", "suspended", "pending"]),
+  plan_id: zod.string(),
+  plan_name: zod.string(),
+  sensors_count: zod.number(),
+  created_at: zod.coerce.date(),
+  last_login: zod.coerce.date(),
+  monthly_revenue: zod.number(),
+  billing_cycle: zod.enum(["monthly", "yearly"]),
+  next_billing_date: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete/deactivate user
+ */
+export const DeleteAdminUserParams = zod.object({
+  userId: zod.coerce.string(),
+});
+
+/**
+ * @summary Get user billing details and invoice history
+ */
+export const GetAdminUserBillingParams = zod.object({
+  userId: zod.coerce.string(),
+});
+
+export const GetAdminUserBillingResponse = zod.object({
+  user_id: zod.string(),
+  plan_id: zod.string(),
+  plan_name: zod.string(),
+  status: zod.string(),
+  billing_cycle: zod.string(),
+  monthly_amount: zod.number(),
+  next_billing_date: zod.coerce.date(),
+  total_paid: zod.number(),
+  invoices: zod.array(
+    zod.object({
+      id: zod.string(),
+      amount: zod.number(),
+      status: zod.enum(["paid", "pending", "failed", "refunded"]),
+      billing_date: zod.coerce.date(),
+      plan_name: zod.string(),
+      billing_cycle: zod.string(),
+    }),
+  ),
+});

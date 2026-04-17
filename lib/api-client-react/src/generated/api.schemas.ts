@@ -206,6 +206,187 @@ export interface Subscription {
   sensors_limit: number;
 }
 
+export type AdminUserStatus =
+  (typeof AdminUserStatus)[keyof typeof AdminUserStatus];
+
+export const AdminUserStatus = {
+  active: "active",
+  suspended: "suspended",
+  pending: "pending",
+} as const;
+
+export type AdminUserBillingCycle =
+  (typeof AdminUserBillingCycle)[keyof typeof AdminUserBillingCycle];
+
+export const AdminUserBillingCycle = {
+  monthly: "monthly",
+  yearly: "yearly",
+} as const;
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  farm_name: string;
+  avatar_initials: string;
+  status: AdminUserStatus;
+  plan_id: string;
+  plan_name: string;
+  sensors_count: number;
+  created_at: string;
+  last_login: string;
+  monthly_revenue: number;
+  billing_cycle: AdminUserBillingCycle;
+  next_billing_date: string;
+}
+
+export type AdminUserCreateRequestBillingCycle =
+  (typeof AdminUserCreateRequestBillingCycle)[keyof typeof AdminUserCreateRequestBillingCycle];
+
+export const AdminUserCreateRequestBillingCycle = {
+  monthly: "monthly",
+  yearly: "yearly",
+} as const;
+
+export interface AdminUserCreateRequest {
+  name: string;
+  email: string;
+  farm_name: string;
+  role: string;
+  plan_id: string;
+  billing_cycle: AdminUserCreateRequestBillingCycle;
+  password: string;
+}
+
+export type AdminUserUpdateRequestStatus =
+  (typeof AdminUserUpdateRequestStatus)[keyof typeof AdminUserUpdateRequestStatus];
+
+export const AdminUserUpdateRequestStatus = {
+  active: "active",
+  suspended: "suspended",
+  pending: "pending",
+} as const;
+
+export type AdminUserUpdateRequestBillingCycle =
+  (typeof AdminUserUpdateRequestBillingCycle)[keyof typeof AdminUserUpdateRequestBillingCycle];
+
+export const AdminUserUpdateRequestBillingCycle = {
+  monthly: "monthly",
+  yearly: "yearly",
+} as const;
+
+export interface AdminUserUpdateRequest {
+  name?: string;
+  farm_name?: string;
+  role?: string;
+  status?: AdminUserUpdateRequestStatus;
+  plan_id?: string;
+  billing_cycle?: AdminUserUpdateRequestBillingCycle;
+}
+
+export type UserInvoiceStatus =
+  (typeof UserInvoiceStatus)[keyof typeof UserInvoiceStatus];
+
+export const UserInvoiceStatus = {
+  paid: "paid",
+  pending: "pending",
+  failed: "failed",
+  refunded: "refunded",
+} as const;
+
+export interface UserInvoice {
+  id: string;
+  amount: number;
+  status: UserInvoiceStatus;
+  billing_date: string;
+  plan_name: string;
+  billing_cycle: string;
+}
+
+export interface UserBillingDetail {
+  user_id: string;
+  plan_id: string;
+  plan_name: string;
+  status: string;
+  billing_cycle: string;
+  monthly_amount: number;
+  next_billing_date: string;
+  total_paid: number;
+  invoices: UserInvoice[];
+}
+
+export interface PlanBreakdown {
+  plan_id: string;
+  plan_name: string;
+  user_count: number;
+  revenue: number;
+}
+
+export interface PlatformStats {
+  total_users: number;
+  active_users: number;
+  suspended_users: number;
+  total_sensors: number;
+  monthly_recurring_revenue: number;
+  annual_recurring_revenue: number;
+  revenue_growth_pct: number;
+  avg_sensors_per_user: number;
+  churn_rate: number;
+  plan_breakdown: PlanBreakdown[];
+}
+
+export interface RevenueDataPoint {
+  month: string;
+  revenue: number;
+  new_users: number;
+  churned_users: number;
+}
+
+export type ActivityLogEntryType =
+  (typeof ActivityLogEntryType)[keyof typeof ActivityLogEntryType];
+
+export const ActivityLogEntryType = {
+  user_created: "user_created",
+  user_suspended: "user_suspended",
+  plan_changed: "plan_changed",
+  login: "login",
+  sensor_added: "sensor_added",
+  payment_failed: "payment_failed",
+  payment_success: "payment_success",
+} as const;
+
+export type ActivityLogEntryMetadata = { [key: string]: unknown };
+
+export interface ActivityLogEntry {
+  id: string;
+  type: ActivityLogEntryType;
+  message: string;
+  user_id: string;
+  user_name: string;
+  timestamp: string;
+  metadata?: ActivityLogEntryMetadata;
+}
+
+export interface PaginatedAdminUsers {
+  items: AdminUser[];
+  total: number;
+  page: number;
+  size: number;
+}
+
+export type AdminAuthTokenAdmin = {
+  id: string;
+  name: string;
+  email: string;
+};
+
+export interface AdminAuthToken {
+  access_token: string;
+  token_type: string;
+  admin: AdminAuthTokenAdmin;
+}
+
 export type GetSensorsParams = {
   location?: string;
   type?: SensorType;
@@ -217,3 +398,28 @@ export type GetSensorsParams = {
 export type GetYieldTrendParams = {
   period?: string;
 };
+
+export type GetAdminRevenueParams = {
+  months?: number;
+};
+
+export type GetAdminActivityParams = {
+  limit?: number;
+};
+
+export type GetAdminUsersParams = {
+  search?: string;
+  status?: GetAdminUsersStatus;
+  plan_id?: string;
+  page?: number;
+  size?: number;
+};
+
+export type GetAdminUsersStatus =
+  (typeof GetAdminUsersStatus)[keyof typeof GetAdminUsersStatus];
+
+export const GetAdminUsersStatus = {
+  active: "active",
+  suspended: "suspended",
+  pending: "pending",
+} as const;

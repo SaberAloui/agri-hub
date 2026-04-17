@@ -25,3 +25,27 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Agrisense Pro
+
+Full-stack precision agriculture SaaS dashboard at `/`.
+
+### User App
+- Routes: `/login`, `/` (dashboard), `/sensors`, `/analytics`, `/reports`, `/billing`
+- Auth token stored in `localStorage` as `agrisense_token`
+- Demo login: `estate-manager@sterlingfarms.com` / `password123`
+
+### Super Admin Panel
+- Routes: `/admin/login`, `/admin` (dashboard), `/admin/users`, `/admin/users/:id`, `/admin/revenue`, `/admin/activity`
+- Auth token stored in `localStorage` as `agrisense_admin_token`
+- Admin credentials: `superadmin@agrisensepro.com` / `admin2024`
+- Separate `AdminLayout` component, does not share `Layout`
+- Features: platform KPIs (MRR, ARR, churn), revenue chart, user CRUD, per-user billing/invoices, activity log
+
+### API Routes (api-server)
+- `/api/auth/*` — user auth
+- `/api/sensors/*` — sensor data
+- `/api/analytics/*` — yield/zone analytics
+- `/api/reports/*` — report management
+- `/api/billing/*` — billing plans + subscription
+- `/api/admin/*` — super admin endpoints (login, stats, revenue, activity, users CRUD, user billing)
