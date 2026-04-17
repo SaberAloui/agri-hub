@@ -1,0 +1,181 @@
+Build a complete multi-page web application called "Agrisense Pro" — a precision agriculture SaaS dashboard. This is a single-page app (SPA) built with vanilla HTML/CSS/JS (no framework needed) using Tailwind CSS via CDN and Lucide icons via Iconify. Use client-side routing (hash-based or history API) so all navigation happens without full page reloads.
+
+---
+
+## DESIGN SYSTEM
+
+**Fonts** (load via fontshare CDN):
+- Body: Satoshi (300, 400, 500, 700)
+- Headings: General Sans (400, 500, 600, 700), letter-spacing: -0.02em
+
+**Colors:**
+- Primary: emerald-600 (#059669), emerald-700 (#047857)
+- Background: gray-50 (#f9fafb)
+- Cards: white, border border-gray-200
+- Active nav: bg-emerald-50 (#ecfdf5), text-emerald-800 (#065f46), right border 3px solid emerald-500
+- Card shadow: `box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03)`
+
+**Page transitions:** CSS fade animation (0.25s) on main content area when switching pages.
+
+---
+
+## LAYOUT (shared on all authenticated pages)
+
+### Left Sidebar (w-64, fixed, white, border-right)
+- Logo: emerald square with sprout icon + "Agrisense" bold text
+- Nav items (icon + label):
+  - Dashboard (layout-dashboard icon) → /dashboard
+  - Sensors (radio-receiver icon) → /sensors
+  - Analytics (bar-chart-3 icon) → /analytics
+  - Irrigation (droplets icon) → /irrigation (placeholder page)
+  - Weather (cloud-sun icon) → /weather (placeholder page)
+  - [Section label: "Management"]
+  - Reports (file-text icon) → /reports
+  - Billing (credit-card icon) → /billing
+  - Settings (settings icon) → /settings (placeholder page)
+- Active state: bg-emerald-50, dark emerald text, right border accent
+- Bottom: small status pill showing "System Online" with pulsing green dot + "Last sync: 2 mins ago"
+
+### Top Header (h-20, white, border-bottom, sticky)
+- Left: search input (rounded-full, gray-50 bg, search icon inside)
+- Right: bell icon (with red dot badge), vertical divider, user avatar + name + role
+  - User: "Julian Sterling", role "Estate Manager", avatar from `https://api.dicebear.com/7.x/avataaars/svg?seed=Julian`
+
+---
+
+## PAGES
+
+### 1. LOGIN PAGE (/login or shown before authentication)
+Full-screen split layout (no sidebar):
+- Left half: login form
+  - Logo at top
+  - "Welcome back" h1 + subtitle
+  - Email input (with mail icon)
+  - Password input (with lock icon + eye toggle button)
+  - "Keep me logged in" checkbox
+  - "Sign In to Dashboard" button (emerald, full width, arrow-right icon)
+  - Divider "Or continue with"
+  - Google + Azure AD buttons (2 col grid)
+  - "New to Agrisense? View Plans" link at bottom
+- Right half (hidden on mobile): dark emerald gradient over farm photo background (`https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=2070`)
+  - Testimonial card (glassmorphism: white/10 bg, backdrop-blur, rounded-3xl, white border)
+  - 5 yellow stars
+  - Quote about reducing water usage 30%
+  - Avatar + name "Marcus Thorne" + title "Senior Agronomist, Thorne Estates"
+- Clicking "Sign In" navigates to /dashboard
+
+### 2. DASHBOARD PAGE (/dashboard)
+- Page title: "Farm Overview" + "Monitoring 1,240 acres across 14 zones"
+- Top-right buttons: date display + "Add Sensor" emerald button
+
+**Metric Cards (4-col grid):**
+1. Avg. Soil Moisture — 64.8% — emerald trend +12% — progress bar
+2. Avg. Temperature — 28.5°C — orange trend +2.4° — progress bar
+3. Water Usage — 14.2 kl — blue "Normal" badge — progress bar
+4. Critical Alerts — 03 — red card with "Attention Required" badge top-right, red ring, pulsing alert icon, text "Section B-12: Low Moisture Threshold"
+
+**Main Grid (2/3 + 1/3):**
+
+Left column:
+- "Spatial Field Health" card: stylized SVG map with colored field zones (emerald = healthy, amber = warning, red = critical), legend, farm boundary paths
+- "Active Sensor Readings" table: columns for Sensor ID, Location, Reading, Status, Last Update — 5-6 rows of mock data with color-coded status badges
+
+Right column:
+- Weather widget: current conditions (sunny, 28°C), humidity, wind speed, UV index — with weather icons
+- AI Recommendations panel: 3 recommendation cards (irrigation schedule, soil pH alert, yield forecast) each with icon, title, short text, and action button
+- "Recent Activity" feed: timestamped list of 5 farm events
+
+### 3. SENSORS PAGE (/sensors)
+- Page title: "Sensor Fleet" + subtitle "Manage 42 active monitoring nodes across the estate"
+- Buttons: "Export Data" + "Provision New Sensor" (emerald)
+
+**Stats row (4 cards):**
+- Active Sensors: 38, +2 this week (emerald)
+- Warning Status: 03, low battery or signal (amber)
+- Total Data Points: 12.4k in last 24h (blue)
+- Gateway Health: 99.8%, stable connection (purple)
+
+**Filter bar:** Location dropdown, Type dropdown, Status dropdown + grid/list view toggle
+
+**Sensor Cards Grid (3 columns):** Show 6 sensor cards, each with:
+- Icon in colored square (soil moisture = droplets, temperature = thermometer, etc.)
+- Sensor ID (e.g., SM-104) + location
+- Large current reading value
+- Status badge (Online/Warning/Offline)
+- Battery level bar
+- Signal strength indicator
+- Last updated timestamp
+- "Configure" button
+
+Sensor types to show: Soil Moisture (SM-104, SM-107), Air Temp (AT-201), Nitrogen Flux (NF-312), Leaf Wetness (LW-089), one "Warning" sensor with amber styling
+
+### 4. ANALYTICS PAGE (/analytics)
+- Title: "Crop Performance Analytics" + time filter buttons (Day/Week/Month/Year, Month active)
+
+**Top stats (3 cards):**
+- Projected Harvest Yield: 1,420 Tons, +8.4% vs previous cycle
+- Water Usage Efficiency: 92% Score, "Optimal Resource Allocation"
+- Average NDVI Health Index: 0.78, "Stable growth rates"
+
+**Main grid (2/3 + 1/3):**
+- Left: "Yield Development vs Forecast" — large SVG line chart with area fill (emerald gradient), dashed forecast line, month labels (Aug–Dec), hover tooltip mockup, actual vs forecast legend
+- Right: "Spatial Performance Matrix" — 4x4 grid of colored zone squares (A1-D4) in varying emerald shades with amber/red outliers, legend from Low to High
+
+**Bottom section (3 equal columns):**
+- Crop breakdown: bar chart mockup showing wheat/corn/soy performance
+- Soil health radar: ring chart or segments showing pH, NPK, moisture
+- Season comparison: simple table or grouped bars
+
+### 5. REPORTS PAGE (/reports)
+- Title: "Farm Intelligence Reports" + "Create New Report" button
+
+**Filter bar (4 cols):** Report Type select, Date Range select, Field/Zone select, "Generate Preview" dark button
+
+**Report Templates (3 cards):**
+1. Harvest Analysis (wheat icon, emerald)
+2. Water Resource Log (droplets icon, blue)
+3. Soil Health Index (flask icon, amber)
+Each has title, description, "QUICK GENERATE →" link
+
+**Recent Reports Table:**
+Columns: Report Name, Type (colored badge), Date Generated, Size, Download button
+Rows:
+- Q3_Yield_Assessment_Final.pdf — Yield — Oct 22, 2023 — 4.2 MB
+- Irrigation_Efficiency_Zone_B.xlsx — Irrigation — Oct 18, 2023 — 1.8 MB
+- Soil_Health_Q3_Report.pdf — Soil — Oct 10, 2023 — 6.1 MB
+- Pest_Disease_Log_September.pdf — Pest — Sep 30, 2023 — 2.3 MB
+
+### 6. BILLING PAGE (/billing)
+Header: "Subscription & Billing"
+
+**Plan toggle:** Monthly/Yearly toggle (yearly active), "SAVE 20%" badge
+
+**Pricing grid (3 columns):**
+- Starter: $49/mo — Up to 2 Fields, 10 IoT Sensors, Basic Weather API — "Downgrade Here" gray button
+- Professional (CURRENT PLAN): $199/mo — border-2 emerald, ring-8 emerald, "CURRENT PLAN" badge at top — Up to 20 Fields, 100 IoT Sensors, AI Yield Prediction, Irrigation Automation, Team Access (5 Users) — "Active Subscription" disabled emerald button
+- Enterprise: $599/mo — Unlimited Fields & Sensors, Satellite NDVI Imaging, Custom API Integration, 24/7 Priority Support — "Upgrade Plan" emerald button
+
+**Trust badges (4 cols):** Secure Billing (shield), No Lock-in (refresh), Agri-Support (help-circle), Instant Setup (zap)
+
+---
+
+## PLACEHOLDER PAGES
+For Irrigation, Weather, Settings — show the sidebar + header + a centered empty state with icon, "Coming Soon" title, and brief description.
+
+---
+
+## TECHNICAL REQUIREMENTS
+
+1. **Single HTML file** or organized multi-file with index.html as entry point
+2. **Client-side routing** — use `window.location.hash` or History API. Nav links update the active state and swap content without reloading
+3. **Persistent layout** — sidebar and header render once; only the main content area changes on navigation
+4. **Tailwind CSS** via CDN: `<script src="https://cdn.tailwindcss.com"></script>`
+5. **Icons** via Iconify: `<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>` — use `<iconify-icon icon="lucide:ICON_NAME">` syntax
+6. **Fonts** via: `@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap');`
+7. **Avatars** via DiceBear: `https://api.dicebear.com/7.x/avataaars/svg?seed=Julian`
+8. **Charts/graphs** — use inline SVG (no chart library needed). Draw clean line charts, area fills, grid lines. Emerald color for data.
+9. **Page transition** — apply a CSS opacity fade (0.25s ease) on the main content div when switching routes
+10. **Mobile**: sidebar collapses on mobile (hamburger button in header), main content fills full width
+11. **Active nav state** is always synced with the current route
+
+All data is static/mock — no backend needed. The app should feel like a fully polished, real product.

@@ -100,6 +100,29 @@ export default function Login() {
             </p>
           </div>
 
+          {/* Demo credentials hint */}
+          <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 space-y-3">
+            <div className="space-y-1">
+              <p className="text-xs font-semibold text-primary uppercase tracking-wide">Demo Account</p>
+              <div className="text-xs text-muted-foreground space-y-0.5">
+                <p><span className="font-medium text-foreground">Email:</span> estate-manager@sterlingfarms.com</p>
+                <p><span className="font-medium text-foreground">Password:</span> password123</p>
+              </div>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="w-full text-xs border-primary/30 text-primary hover:bg-primary/10"
+              onClick={() => {
+                form.setValue("email", "estate-manager@sterlingfarms.com");
+                form.setValue("password", "password123");
+              }}
+            >
+              Fill Demo Credentials
+            </Button>
+          </div>
+
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
