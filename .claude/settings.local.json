@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(curl -s http://localhost:4200/)",
+      "Bash(tasklist /FI \"PID eq 6936\")",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:4300/)",
+      "Bash(Get-ChildItem -Recurse -Depth 2)",
+      "Bash(Select-Object FullName)"
+    ]
+  }
+}
