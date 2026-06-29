@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AnalyticsService, DashboardSummary, YieldDataPoint } from '../core/services/analytics.service';
@@ -14,12 +14,6 @@ import { ChartComponent } from '../components/ui/chart.component';
     <div class="flex-1 space-y-5 p-4 md:p-8 pt-6">
       <div class="flex items-center justify-between">
         <h2 class="text-3xl font-bold tracking-tight text-gray-900">Dashboard</h2>
-        <div class="flex items-center gap-2">
-          <app-button [variant]="'outline'">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            Download Report
-          </app-button>
-        </div>
       </div>
 
       @if (loading()) {
@@ -168,7 +162,7 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  yieldChartData(): any {
+  yieldChartData = computed(() => {
     const points = this.yieldPoints();
     return {
       labels: points.map((p) => p.month),
@@ -185,7 +179,7 @@ export class DashboardComponent implements OnInit {
         },
       ],
     };
-  }
+  });
 
   alertIconClass(severity: string): string {
     switch (severity) {

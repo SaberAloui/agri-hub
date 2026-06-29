@@ -35,7 +35,7 @@ import { AuthService } from '../core/services/auth.service';
                 id="email"
                 type="email"
                 formControlName="email"
-                placeholder="demo@agrihub.com"
+                placeholder="esp32@agrihub.com"
                 class="w-full h-10 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent disabled:opacity-50"
                 [class.border-red-400]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
               />
@@ -83,21 +83,32 @@ import { AuthService } from '../core/services/auth.service';
               <span class="w-full border-t border-gray-200"></span>
             </div>
             <div class="relative flex justify-center text-xs uppercase">
-              <span class="bg-white px-2 text-gray-400">Demo credentials</span>
+              <span class="bg-white px-2 text-gray-400">Quick fill</span>
             </div>
           </div>
 
-          <button
-            type="button"
-            (click)="fillDemo()"
-            class="w-full h-10 px-4 py-2 border border-gray-300 bg-white text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
-          >
-            Fill Demo Credentials
-          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              (click)="fillUser()"
+              class="h-10 px-3 border border-gray-300 bg-white text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors flex flex-col items-center justify-center gap-0.5"
+            >
+              <span class="text-xs font-semibold text-gray-800">Farmer</span>
+              <span class="text-[10px] text-gray-400">esp32&#64;agrihub.com</span>
+            </button>
+            <button
+              type="button"
+              (click)="fillAdmin()"
+              class="h-10 px-3 border border-green-300 bg-green-50 text-green-800 text-sm font-medium rounded-md hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors flex flex-col items-center justify-center gap-0.5"
+            >
+              <span class="text-xs font-semibold text-green-900">Admin</span>
+              <span class="text-[10px] text-green-600">admin&#64;agrihub.com</span>
+            </button>
+          </div>
         </div>
 
         <p class="text-center text-xs text-gray-400">
-          demo&#64;agrihub.com &nbsp;/&nbsp; password123
+          Select a role above to fill credentials
         </p>
       </div>
     </div>
@@ -133,7 +144,11 @@ export class LoginComponent {
     });
   }
 
-  fillDemo(): void {
-    this.loginForm.patchValue({ email: 'demo@agrihub.com', password: 'password123' });
+  fillUser(): void {
+    this.loginForm.patchValue({ email: 'esp32@agrihub.com', password: 'esp32test' });
+  }
+
+  fillAdmin(): void {
+    this.loginForm.patchValue({ email: 'admin@agrihub.com', password: 'admin123' });
   }
 }

@@ -57,6 +57,6 @@ export class ChartComponent implements AfterViewInit, OnChanges, OnDestroy {
     if (!this.chart) return;
     this.chart.data = this.data;
     this.chart.options = this.options || {};
-    this.chart.update();
+    this.chart.update('none');
   }
 }

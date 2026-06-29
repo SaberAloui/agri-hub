@@ -74,3 +74,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Fade in when Angular replaces the skeleton */
+app-root > * {
+  animation: appFadeIn 0.15s ease-out;
+}
+@keyframes appFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

@@ -2,12 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Frontend</title>
+  <title>Agri-Sense</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    html, body { margin: 0; padding: 0; background: #fff; font-family: sans-serif; }
+
+    @keyframes shimmer {
+      0%   { background-position: -800px 0; }
+      100% { background-position:  800px 0; }
+    }
+    .sk {
+      background: linear-gradient(90deg, #f0f2f5 25%, #e4e7ec 50%, #f0f2f5 75%);
+      background-size: 1600px 100%;
+      animation: shimmer 1.6s infinite linear;
+      border-radius: 6px;
+    }
+
+    /* mirror the real grid: 280px sidebar + 1fr */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── sidebar ── */
+    .sh-sidebar {
+      background: #fff;
+      border-right: 1px solid #e5e7eb;
+      padding: 20px 16px;
+    }
+    .sh-logo  { width: 140px; height: 34px; margin-bottom: 28px; }
+    .sh-label { width: 80px;  height: 11px; margin: 20px 0 10px; }
+    .sh-item  { height: 36px; margin-bottom: 6px; }
+
+    /* ── main ── */
+    .sh-main {
+      display: flex;
+      flex-direction: column;
+      background: #f9fafb;
+    }
+    .sh-header {
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .sh-header-text   { width: 180px; height: 14px; }
+    .sh-header-avatar { width: 32px; height: 32px; border-radius: 50%; margin-left: auto; }
+
+    .sh-content {
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .sh-card  { height: 110px; border-radius: 10px; }
+    .sh-chart { height: 220px; border-radius: 10px; grid-column: span 2; }
+
+    @media (max-width: 767px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sh-sidebar { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <app-root></app-root>
+  <app-root>
+    <!-- Shown until Angular bootstraps; replaced automatically -->
+    <div class="app-shell">
+
+      <div class="sh-sidebar">
+        <div class="sk sh-logo"></div>
+        <div class="sk sh-item" style="width:92%"></div>
+        <div class="sk sh-item" style="width:85%"></div>
+        <div class="sk sh-item" style="width:88%"></div>
+        <div class="sk sh-item" style="width:78%"></div>
+        <div class="sk sh-label"></div>
+        <div class="sk sh-item" style="width:80%"></div>
+        <div class="sk sh-item" style="width:72%"></div>
+        <div class="sk sh-item" style="width:76%"></div>
+      </div>
+
+      <div class="sh-main">
+        <div class="sh-header">
+          <div class="sk sh-header-text"></div>
+          <div class="sk sh-header-avatar"></div>
+        </div>
+        <div class="sh-content">
+          <div class="sk sh-card"></div>
+          <div class="sk sh-card"></div>
+          <div class="sk sh-card"></div>
+          <div class="sk sh-card"></div>
+          <div class="sk sh-chart"></div>
+          <div class="sk sh-chart"></div>
+        </div>
+      </div>
+
+    </div>
+  </app-root>
 </body>
 </html>
