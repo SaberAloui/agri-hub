@@ -5,11 +5,8 @@ import Chart, { ChartConfiguration } from 'chart.js/auto';
 @Component({
   selector: 'app-chart',
   standalone: true,
-  template: `
-    <div class="w-full h-full relative" style="min-height: 300px;">
-      <canvas #chartCanvas></canvas>
-    </div>
-  `
+  templateUrl: './chart.component.html',
+  styleUrl: './chart.component.css'
 })
 export class ChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   @ViewChild('chartCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
